@@ -2,6 +2,8 @@
 
 **Product:** `py-ecoledirecte` on PyPI, version 1.8.6 (uploaded 2026-12-27)
 **Language:** Python · **Status:** CONTACTED — upstream identified post-record: m1k4b/python-ecoledirecte-api (linked from its README); bilingual issue filed 2026-12-27 with full record link. Note: repo HEAD already improved session location (~user home, not site-packages) but retains verify=False incl. login/2FA.
+
+**UPDATE 2026-12-27T18:46Z — re-audit of py-ecoledirecte 1.8.9 (released post-contact):** findings UNCHANGED. `verify=False` persists at all 7 transport calls incl. login.awp/doubleauth.awp (`main.py:200,227,231,248,262,269,294`), global `urllib3.disable_warnings` (`:18`), and `_save_session` still dumps plaintext `SAVE_VALUES`+student_data to `<LIB_DIRECTORY>/<username>.session` indent-4 (`:184-192`, i.e. site-packages path). Upstream repo active same day (README-EN commit) — engagement window open.
 **Proposed severity:** Medium-High · CVSS 3.1 `AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:L/A:N` ≈ **6.0**
 
 ## Summary
