@@ -3,7 +3,7 @@
 **Product:** https://github.com/CNOliverZhang/PotatofieldImageToolkit — Electron/Vue image toolbox, 1024★, actively maintained (push 2026-12-23)
 **Class:** Insufficient renderer→main bridge containment (filesystem capability exposure; CWE-250-class design + CWE-22-family absent path checks)
 **Proposed severity:** CVSS 3.1 `CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H` = **6.3 (Medium)**, amplifier of any renderer-level code execution
-**Disclosure:** responsible private-first preferred (maintainer-active) — draft in preparation
+**Disclosure:** public issue #103 (maintainer-active, consistent with cohort precedent) https://github.com/CNOliverZhang/PotatofieldImageToolkit/issues/103
 **Researcher:** Carlos (github.com/carlos25a25a)
 
 ## Summary
