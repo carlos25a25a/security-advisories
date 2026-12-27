@@ -1,0 +1,28 @@
+# security-advisories — carlos25a25a
+
+Independent OSS security research advisories in GitHub-Security-Advisory (GHSA) format.
+
+**Researcher:** Carlos — [github.com/carlos25a25a](https://github.com/carlos25a25a)
+
+## Index
+
+| # | Product | Class | CWE | Severity (proposed) | Disclosure |
+|---|---------|-------|-----|---------------------|------------|
+| 1 | [nedlir/OfficerBreaker](https://github.com/nedlir/OfficerBreaker) (Java, 598★, EOL ~2022) | XXE via un-hardened JAXP parsing of hostile OOXML documents | CWE-611 | CVSS 3.1 **5.5** (Medium, P4-framed) | [Public issue #6](https://github.com/nedlir/OfficerBreaker/issues/6) |
+| 2 | [wood3n/biu](https://github.com/wood3n/biu) (Electron, 2871★) | Renderer-controlled IPC: unsanitized bilibili HTML → XSS → `shell.openExternal` without scheme allowlist + arbitrary `unlink` without path containment | CWE-79 + CWE-250-class IPC design | CVSS 3.1 **6.5** (Medium, P4-framed) | [Public issue #266](https://github.com/wood3n/biu/issues/266) |
+
+## Methodology (summary)
+
+Passive/clone-based source analysis; every claim verified against live default branches (×2),
+respecting responsible disclosure. Dead/EOL projects with disabled Private Vulnerability Reporting
+were disclosed via public issues (standard practice for unmaintained repositories). Active projects
+receive PRIVATE-FIRST coordinated disclosure (see companion repos/communications).
+
+- 2 additional in-progress coordinated disclosures handled privately under embargo.
+- Framework-positive benchmarks maintained separately (defense-reinforcing case studies).
+
+## Status of these records
+
+These are **researcher-authored draft advisory records** published for transparency and
+portability. Official GHSA registry entries are tracked separately via GitHub review flow /
+maintainer adoption as applicable.

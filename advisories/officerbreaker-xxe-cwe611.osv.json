@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.5.2",
+  "id": "GHSA-DRAFT-officerbreaker-xxe-cwe611",
+  "database_specific": {
+    "registration_status": "researcher draft — official GHSA ID pending registry flow / maintainer adoption",
+    "coordinated_disclosure": "public issue #6 (repo EOL, PVR unusable)",
+    "priority_framing": "P4"
+  },
+  "summary": "XXE in OfficerBreaker XMLFileToDocument parsing (un-hardened DocumentBuilderFactory)",
+  "details": "OfficerBreaker parses user-selected hostile OOXML documents with DocumentBuilderFactory.newInstance() lacking setFeature hardening and without an entity deny-resolver (src/officerbreaker/XMLParser.java:33, parse at :35). Crafted XML SYSTEM entities enable local file disclosure and blind SSRF from the parsing host.",
+  "aliases": [],
+  "related": ["https://github.com/nedlir/OfficerBreaker/issues/6"],
+  "severity": [{"type": "CVSS_V3", "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:R/S:U/C:H/I:N/A:N"}],
+  "affected": [{
+    "package": {"name": "nedlir/OfficerBreaker", "ecosystem": "GitHub"},
+    "ranges": [{"type": "GIT", "repo": "https://github.com/nedlir/OfficerBreaker", "events": [{"last_affected": "b2ab1c3"}]}],
+    "database_specific": {"last_affected_release_tag": "v1.0.0 (2022-07-22)"}
+  }],
+  "references": [
+    {"type": "REPORT", "url": "https://github.com/nedlir/OfficerBreaker/issues/6"},
+    {"type": "WEB", "url": "https://owasp.org/www-community/vulnerabilities/XML_External_Entity_(XXE)_Processing"}
+  ],
+  "credits": [{"name": "Carlos (carlos25a25a)", "contact": ["https://github.com/carlos25a25a"], "type": "REPORTER"}]
+}

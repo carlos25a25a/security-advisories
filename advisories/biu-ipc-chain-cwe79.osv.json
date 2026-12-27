@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.5.2",
+  "id": "GHSA-DRAFT-biu-ipc-chain-cwe79",
+  "database_specific": {
+    "registration_status": "researcher draft — official GHSA ID pending registry flow / maintainer adoption",
+    "coordinated_disclosure": "public issue #266 (maintainer responsive)",
+    "priority_framing": "P4"
+  },
+  "summary": "Renderer XSS via unsanitized bilibili HTML escalates to privileged IPC: openExternal without scheme allowlist and deleteFile without path containment",
+  "details": "Remote bilibili HTML is inserted with dangerouslySetInnerHTML at five renderer sites without a sanitizer policy. Combined with ipcMain.handle(shell.openExternal) forwarding arbitrary renderer strings (electron/ipc/dialog.ts:30) and ipcMain.handle(deleteFile) unlinking renderer-supplied paths outside any library containment (electron/ipc/local-music.ts:79-84), compromised renderer JS can launch OS file handlers via file: URIs and delete user-readable files outside app directories.",
+  "aliases": [],
+  "related": ["https://github.com/wood3n/biu/issues/266"],
+  "severity": [{"type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:L"}],
+  "affected": [{
+    "package": {"name": "wood3n/biu", "ecosystem": "GitHub"},
+    "ranges": [{"type": "GIT", "repo": "https://github.com/wood3n/biu", "events": [{"last_affected": "v1.16.0"}]}],
+    "database_specific": {"last_affected_release_tag": "v1.16.0 (2026-01-20)"}
+  }],
+  "references": [
+    {"type": "REPORT", "url": "https://github.com/wood3n/biu/issues/266"},
+    {"type": "WEB", "url": "https://www.electronjs.org/docs/latest/tutorial/security"}
+  ],
+  "credits": [{"name": "Carlos (carlos25a25a)", "contact": ["https://github.com/carlos25a25a"], "type": "REPORTER"}]
+}
