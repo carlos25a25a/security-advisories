@@ -1,7 +1,7 @@
 # py-ecoledirecte: TLS verification globally disabled + plaintext session cache in site-packages
 
 **Product:** `py-ecoledirecte` on PyPI, version 1.8.6 (uploaded 2026-12-27)
-**Language:** Python · **Status:** vendor-unreachable (no author/email/homepage/upstream repo in package metadata) — researcher record pending contact channel
+**Language:** Python · **Status:** CONTACTED — upstream identified post-record: m1k4b/python-ecoledirecte-api (linked from its README); bilingual issue filed 2026-12-27 with full record link. Note: repo HEAD already improved session location (~user home, not site-packages) but retains verify=False incl. login/2FA.
 **Proposed severity:** Medium-High · CVSS 3.1 `AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:L/A:N` ≈ **6.0**
 
 ## Summary
