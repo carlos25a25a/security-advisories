@@ -1,0 +1,44 @@
+{
+  "$schema": "https://raw.githubusercontent.com/ossf/osv-schema/master/validation/schema.json",
+  "schema_version": "1.5.2",
+  "id": "PYECO-2026-TLS-01",
+  "modified": "2026-12-27T18:20:00Z",
+  "published": "2026-12-27T18:20:00Z",
+  "summary": "TLS verification globally disabled and plaintext session cache in py-ecoledirecte",
+  "details": "py-ecoledirecte 1.8.6 performs all HTTPS requests to the EcoleDirecte portal including login with verify=False, suppresses the InsecureRequestWarning globally, and caches plaintext password/cookies/2FA/x_token in {site-packages}/{username}.session. Enables credential interception on hostile networks and local disclosure on shared machines.",
+  "affected": [
+    {
+      "package": {
+        "name": "py-ecoledirecte",
+        "ecosystem": "PyPI"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "0"
+            }
+          ],
+          "database_specific": {
+            "last_affected": "1.8.6"
+          }
+        }
+      ]
+    }
+  ],
+  "database_specific": {
+    "researcher_record": "advisories/py-ecoledirecte-tls-creds.md",
+    "vendor_contactable": false
+  },
+  "references": [
+    {
+      "type": "REPORT",
+      "url": "https://github.com/carlos25a25a/security-advisories/blob/main/advisories/py-ecoledirecte-tls-creds.md"
+    },
+    {
+      "type": "PACKAGE",
+      "url": "https://pypi.org/project/py-ecoledirecte/"
+    }
+  ]
+}
