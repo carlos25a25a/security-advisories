@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.5.2",
+  "id": "GHSA-DRAFT-potatofield-uncontained-bridge",
+  "database_specific": {
+    "registration_status": "researcher draft — private-first disclosure in preparation (maintainer active)",
+    "family": "CN-Electron bridge-gap cohort (case 3/3)",
+    "verification": "live HEAD 2026-12-27, x2 pulls"
+  },
+  "summary": "Uncontained fs/shell IPC bridge exposes arbitrary read/write/recursive-delete and scheme-unrestricted openExternal to renderer",
+  "details": "src/main/ipc.ts:228-234 registers fs:readFileBase64/writeFileBase64/remove(handlers trusting renderer absolute paths; src/main/fs.ts implements fsp.rm with recursive:true and force:true without containment; src/preload/index.ts publishes the full capability object via contextBridge; shell:openExternal lacks a scheme allowlist. Any renderer-level code execution escalates to user-privilege arbitrary filesystem operations.",
+  "aliases": [],
+  "severity": [{"type": "CVSS_V3", "score": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H"}],
+  "affected": [{
+    "package": {"name": "CNOliverZhang/PotatofieldImageToolkit", "ecosystem": "GitHub"},
+    "ranges": [{"type": "GIT", "repo": "https://github.com/CNOliverZhang/PotatofieldImageToolkit", "events": [{"last_affected": "HEAD-2026-12-27"}]}]
+  }],
+  "references": [{"type": "WEB", "url": "https://www.electronjs.org/docs/latest/tutorial/security"}],
+  "credits": [{"name": "Carlos (carlos25a25a)", "contact": ["https://github.com/carlos25a25a"], "type": "REPORTER"}]
+}

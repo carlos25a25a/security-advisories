@@ -9,6 +9,7 @@ Independent OSS security research advisories in GitHub-Security-Advisory (GHSA) 
 | # | Product | Class | CWE | Severity (proposed) | Disclosure |
 |---|---------|-------|-----|---------------------|------------|
 | 1 | [nedlir/OfficerBreaker](https://github.com/nedlir/OfficerBreaker) (Java, 598★, EOL ~2022) | XXE via un-hardened JAXP parsing of hostile OOXML documents | CWE-611 | CVSS 3.1 **5.5** (Medium, P4-framed) | [Public issue #6](https://github.com/nedlir/OfficerBreaker/issues/6) |
+| 3 | [CNOliverZhang/PotatofieldImageToolkit](https://github.com/CNOliverZhang/PotatofieldImageToolkit) (Electron/Vue, 1024★, active) | Uncontained fs/shell bridge (arbitrary read/write/recursive-delete + openExternal no-allowlist) | CWE-250-design/22-family | CVSS 3.1 **6.3** (amplifier framing) | Private-first draft in preparation |
 | 2 | [wood3n/biu](https://github.com/wood3n/biu) (Electron, 2871★) | Renderer-controlled IPC: unsanitized bilibili HTML → XSS → `shell.openExternal` without scheme allowlist + arbitrary `unlink` without path containment | CWE-79 + CWE-250-class IPC design | CVSS 3.1 **6.5** (Medium, P4-framed) | [Public issue #266](https://github.com/wood3n/biu/issues/266) |
 
 ## Methodology (summary)
